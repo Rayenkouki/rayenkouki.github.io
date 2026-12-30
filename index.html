@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>RK7 Performance Link-Seite</title>
+<title>RK7 Performance | Fußball & Athletik</title>
 <meta name="claude:search" content="Mobile Link-Seite für einen Fußball- und Athletik-Coach in Rot und Schwarz. Besucher wählen einen Trainingsbereich und holen sich per Codewort einen Trainingsplan oder fragen 1:1 Coaching an. Ähnlich wie ein Linktree, mit Foto-Kacheln und laufender Bildergalerie.">
 <meta name="description" content="Werde schneller, explosiver und besser am Ball. Trainingspläne und 1:1 Coaching von Rayen Kouki.">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/anton@5/index.css">
@@ -263,8 +263,8 @@ const LINKS = {
     <p class="claim">Ich mache dich <b>schneller</b>, <b>explosiver</b> & <b>besser am Ball</b>.</p>
 
     <div class="btns">
-      <a class="btn main" href="#angebote" data-open="o-plan"><span class="ic">📋</span>Trainingsplan<span class="arr">→</span></a>
-      <a class="btn" href="#angebote" data-open="o-online"><span class="ic">🎯</span>Persönliches Coaching<span class="arr">→</span></a>
+      <a class="btn main" href="#angebote"><span class="ic">🔥</span>Meine Angebote<span class="arr">→</span></a>
+      <a class="btn" data-link="instagramDM"><span class="ic">📩</span>Schreib mir<span class="arr">→</span></a>
     </div>
 
     <div class="comm">
@@ -465,15 +465,12 @@ document.querySelectorAll(".track").forEach(t=>{[...t.children].forEach(c=>t.app
   lb.addEventListener("touchend",e=>{const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>50)step(dx<0?1:-1)});
 }
 
-/* ANGEBOTE: immer nur eins offen, Hero-Buttons öffnen direkt das passende */
+/* ANGEBOTE: immer nur eins offen */
 {
   const all=[...document.querySelectorAll(".offer")];
   all.forEach(o=>o.addEventListener("toggle",()=>{if(o.open)all.forEach(x=>{if(x!==o)x.open=false})}));
   const areas=[...document.querySelectorAll(".area")];
   areas.forEach(o=>o.addEventListener("toggle",()=>{if(o.open)areas.forEach(x=>{if(x!==o)x.open=false})}));
-  document.querySelectorAll("[data-open]").forEach(b=>b.addEventListener("click",e=>{e.preventDefault();
-    const o=document.getElementById(b.dataset.open);all.forEach(x=>x.open=x===o);o.closest(".reveal").classList.add("on");
-    requestAnimationFrame(()=>o.scrollIntoView({behavior:"smooth",block:"start"}));}));
 }
 
 /* COACHING */
